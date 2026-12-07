@@ -1,4 +1,4 @@
-﻿    // Carrusel de las cards portada (3 fotos en PC, deslizable con puntitos en móvil)
+    // Carrusel de las cards portada (3 fotos en PC, deslizable con puntitos en móvil)
     function initBagGallery() {
       document.querySelectorAll(".bag-gallery-row").forEach(function(gallery) {
         var card = gallery.closest(".bag-card");
@@ -21,7 +21,7 @@
       });
     }
     initBagGallery();
-    // Tienda dinámica: lee Firestore y re-renderiza peluches / bolsos / pijamas / llaveros.
+    // Tienda dinámica: lee Firestore y re-renderiza peluches / bolsos / pijamas / llaveros / belleza.
     // Si Firestore falla o está vacío, se conserva el HTML estático como respaldo.
     (function() {
       var firebaseConfig = {
@@ -33,7 +33,7 @@
         appId: "1:780288943136:web:67b168d5b9e9f6a9c6c845"
       };
       var WA = "51930427807";
-      var CAT_LABEL = { peluches: "Peluches", bolsos: "Bolsos", pijamas: "Pijamas", llaveros: "Llaveros" };
+      var CAT_LABEL = { peluches: "Peluches", bolsos: "Bolsos", pijamas: "Pijamas", llaveros: "Llaveros", belleza: "Belleza" };
       function catLabel(c){ return CAT_LABEL[c] || "Angell Boutique"; }
       function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
       function normPhotos(p){
@@ -164,6 +164,9 @@
           var secPij = document.getElementById("pijamas");
           if (pij.length && secPij) { fill("grid-pijamas", pij); secPij.style.display = ""; }
           fill("grid-llaveros", all.filter(function(p){ return p.categoria === "llaveros"; }));
+          var bel = all.filter(function(p){ return p.categoria === "belleza"; });
+          var secBel = document.getElementById("belleza");
+          if (bel.length && secBel) { fill("grid-belleza", bel); secBel.style.display = ""; }
         }).catch(function(){ /* sin conexión: se queda el HTML estático */ });
       } catch(e){ /* SDK bloqueado: se queda el HTML estático */ }
     })();
@@ -189,7 +192,7 @@ document.getElementById('navToggle').addEventListener('click', function(){ docum
    ═══════════════════════════════════════════════════════════ */
 (function () {
   var WA_NUM = '51930427807';
-  var SECTION_CAT = { productos: 'Peluches', bolsos: 'Bolsos', pijamas: 'Pijamas', llaveros: 'Llaveros' };
+  var SECTION_CAT = { productos: 'Peluches', bolsos: 'Bolsos', pijamas: 'Pijamas', llaveros: 'Llaveros', belleza: 'Belleza' };
 
   function xt(s) {
     return String(s == null ? '' : s)

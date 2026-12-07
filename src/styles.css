@@ -51,7 +51,7 @@ body {
 
 .nav-links {
   display:flex;
-  gap:36px;
+  gap:clamp(18px,2.4vw,34px);
   list-style:none
 }
 
@@ -1113,8 +1113,8 @@ li.bag-card {
 
 .cat-grid {
   display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:clamp(12px,1.8vw,22px)
+  grid-template-columns:repeat(5,1fr);
+  gap:clamp(10px,1.5vw,18px)
 }
 
 .cat-tile {
@@ -1160,19 +1160,19 @@ li.bag-card {
 
 .cat-tile-card {
   position:absolute;
-  left:12px;
-  right:12px;
-  bottom:12px;
+  left:10px;
+  right:10px;
+  bottom:10px;
   z-index:2;
   background:#fffffff2;
   backdrop-filter:blur(8px);
   -webkit-backdrop-filter:blur(8px);
   border-radius:10px;
-  padding:14px 16px;
+  padding:12px 14px;
   display:flex;
   align-items:flex-end;
   justify-content:space-between;
-  gap:10px;
+  gap:8px;
   transition:background .25s ease
 }
 
@@ -1182,14 +1182,14 @@ li.bag-card {
 
 .cat-tile-card small {
   display:block;
-  font-size:.7rem;
+  font-size:.68rem;
   color:var(--cocoa-light);
   margin-bottom:2px
 }
 
 .cat-tile-card strong {
   font-family:Fraunces,serif;
-  font-size:1.0625rem;
+  font-size:1rem;
   font-weight:700;
   letter-spacing:-.01em
 }
@@ -1882,6 +1882,15 @@ li.bag-card {
   .cat-grid {
     grid-template-columns:repeat(2,1fr)
   }
+  .cat-tile:last-child:nth-child(odd) {
+    grid-column:1 / -1
+  }
+  .cat-tile:last-child:nth-child(odd) .cat-tile-media {
+    aspect-ratio:16 / 9
+  }
+  .cat-tile:last-child:nth-child(odd) .cat-tile-media img {
+    object-position:center 52%
+  }
 }
 
 @media(max-width:768px) {
@@ -1934,6 +1943,9 @@ li.bag-card {
   .cat-grid {
     grid-template-columns:1fr 1fr;
     gap:10px
+  }
+  .cat-tile:last-child:nth-child(odd) .cat-tile-media {
+    aspect-ratio:16 / 10
   }
   .cat-tile-card {
     left:8px;
